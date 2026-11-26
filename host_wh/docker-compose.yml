@@ -1,0 +1,15 @@
+# Servidor ntfy próprio.
+# Destino na máquina: /opt/ntfy/docker-compose.yml
+# O ntfy escuta só em 127.0.0.1:8080; o acesso externo é exclusivamente pelo ngrok.
+services:
+  ntfy:
+    image: binwiederhier/ntfy
+    container_name: ntfy
+    command: serve
+    ports:
+      - "127.0.0.1:8080:80"
+    volumes:
+      - ./server.yml:/etc/ntfy/server.yml:ro
+      - ./cache:/var/cache/ntfy
+      - ./lib:/var/lib/ntfy
+    restart: unless-stopped

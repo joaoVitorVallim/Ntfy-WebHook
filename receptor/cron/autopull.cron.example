@@ -1,0 +1,7 @@
+# Polling de segurança: roda o mesmo autopull a cada 10 minutos, caso algum aviso se perca.
+# Onde colocar: crontab -e  (com o MESMO usuário do serviço; não use sudo crontab)
+# Uma linha por repositório, com os mesmos argumentos do /etc/ntfy/autopull.yml.
+# Se o repositório já tinha uma linha antiga no cron (ex.: o update.sh do NappETL), remova-a.
+
+*/10 * * * * /usr/local/bin/autopull.sh /home/USUARIO/workspace/teste
+*/10 * * * * /usr/local/bin/autopull.sh /home/USUARIO/workspace/nappetl "scripts/update.sh"

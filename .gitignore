@@ -1,0 +1,8 @@
+# Configurações reais (contêm authtoken do ngrok, tokens do ntfy, webhook do Slack).
+# No repositório ficam só os arquivos *.example.
+host_wh/server.yml
+host_wh/ngrok.yml
+receptor/etc/ntfy/autopull.yml
+receptor/etc/autopull/autopull.env
+*.env
+!*.env.example

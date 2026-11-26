@@ -1,0 +1,16 @@
+# Serviço que mantém o cliente ntfy escutando os tópicos.
+# Destino na máquina: /etc/systemd/system/ntfy-autopull.service
+# Troque __USUARIO__ pelo usuário dono dos repositórios (o install.sh faz isso sozinho).
+[Unit]
+Description=Autopull via ntfy
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=__USUARIO__
+ExecStart=/usr/bin/ntfy subscribe --config /etc/ntfy/autopull.yml --from-config
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

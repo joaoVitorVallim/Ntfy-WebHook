@@ -1,0 +1,21 @@
+# Bloco a ACRESCENTAR no final de ~/.ssh/config (não substitua o arquivo inteiro).
+# Um bloco por repositório, cada um com a própria chave (Access key do Bitbucket, somente leitura).
+#
+# Gerar a chave:   ssh-keygen -t ed25519 -f ~/.ssh/bb_teste -N ""
+# Cadastrar:       cat ~/.ssh/bb_teste.pub  -> Bitbucket > repositório > Repository settings > Access keys
+# Testar:          ssh -T git@bb-teste      (responda "yes" na primeira vez; obrigatório)
+# Clonar:          git clone git@bb-teste:WORKSPACE/teste.git /home/USUARIO/workspace/teste
+#
+# Use sempre o alias (bb-teste) no lugar de bitbucket.org no clone.
+
+Host bb-teste
+    HostName bitbucket.org
+    User git
+    IdentityFile ~/.ssh/bb_teste
+    IdentitiesOnly yes
+
+Host bb-nappetl
+    HostName bitbucket.org
+    User git
+    IdentityFile ~/.ssh/bb_nappetl
+    IdentitiesOnly yes

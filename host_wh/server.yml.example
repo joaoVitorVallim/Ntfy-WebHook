@@ -1,0 +1,19 @@
+# Configuração do servidor ntfy.
+# Destino na máquina: /opt/ntfy/server.yml
+# Troque SEU-DOMINIO pelo domínio fixo do ngrok (painel do ngrok > Domains).
+
+base-url: "https://SEU-DOMINIO.ngrok-free.app"
+listen-http: ":80"
+
+# atrás do ngrok: usa o IP real do cliente (X-Forwarded-For) para os limites por IP
+behind-proxy: true
+
+# guarda as mensagens por 12h: PCs que reconectam recebem o que perderam
+cache-file: "/var/cache/ntfy/cache.db"
+
+# servidor fechado: sem usuário/token ninguém lê nem publica
+auth-file: "/var/lib/ntfy/user.db"
+auth-default-access: "deny-all"
+
+# permite entrar pela interface web (https://SEU-DOMINIO > Sign in)
+enable-login: true

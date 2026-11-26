@@ -1,0 +1,23 @@
+# Configuração do cliente ntfy (o que este PC escuta e o que executa).
+# Destino na máquina: /etc/ntfy/autopull.yml   (dono root:<usuario>, permissão 640)
+# ATENÇÃO: é /etc/ntfy, não /opt/ntfy (/opt/ntfy é a pasta do servidor).
+#
+# default-host:  endereço do servidor ntfy (peça ao administrador)
+#                se este PC for a mesma máquina do servidor, use http://localhost:8080
+# default-token: token de leitura exclusivo deste PC (gerado com new-token.sh no servidor)
+#
+# Um bloco "- topic / command" por repositório. Variáveis disponíveis no command:
+#   $NTFY_TITLE, $NTFY_MESSAGE, $NTFY_TOPIC
+# Mantenha as aspas simples por fora do command.
+
+default-host: https://SEU-DOMINIO.ngrok-free.app
+default-token: tk_TOKEN_DESTE_PC
+
+subscribe:
+  # Exemplo 1: repositório simples -> notificação na tela + git pull
+  - topic: autopull-teste
+    command: '/usr/local/bin/ntfy-notify.sh; /usr/local/bin/autopull.sh /home/USUARIO/workspace/teste'
+
+  # Exemplo 2: NappETL -> git pull + scripts/update.sh (build da imagem)
+  - topic: autopull-nappetl
+    command: '/usr/local/bin/autopull.sh /home/USUARIO/workspace/nappetl "scripts/update.sh"'

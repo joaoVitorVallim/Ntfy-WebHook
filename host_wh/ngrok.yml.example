@@ -1,0 +1,14 @@
+# Configuração do agente ngrok.
+# Destino na máquina: /etc/ngrok/ngrok.yml  (permissão 600, contém o authtoken)
+# - authtoken: painel do ngrok > Your Authtoken
+# - url: domínio FIXO do painel do ngrok > Domains (formato palavra-palavra-1234.ngrok-free.app)
+#   Um endereço com código + IP (ex.: a1b2-203-0-113-10.ngrok-free.app) é temporário: não use.
+
+version: 3
+agent:
+  authtoken: COLE_AQUI_SEU_AUTHTOKEN
+endpoints:
+  - name: ntfy
+    url: https://SEU-DOMINIO.ngrok-free.app
+    upstream:
+      url: 8080
